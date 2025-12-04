@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-noto-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  --font-m-plus-rounded: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Kaku Gothic ProN', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-noto-sans);
+  color: #333333;
+  background-color: #F5F5F5;
+}
+
+body {
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-pastel-pink text-white font-medium transition-all duration-200 hover:opacity-90 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg border-2 border-pastel-pink text-pastel-pink font-medium transition-all duration-200 hover:bg-pastel-pink hover:text-white active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-xl p-4 shadow-sm border border-border-gray;
+  }
+
+  .post-card {
+    @apply rounded-xl p-4 shadow-sm transition-all duration-300 hover:shadow-md;
+  }
+}
+
+
+
+
