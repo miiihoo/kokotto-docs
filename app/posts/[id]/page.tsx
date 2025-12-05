@@ -22,3 +22,5 @@ export default function PostDetailPage({ params }: PostDetailPageProps) {
 
 
 
+
+

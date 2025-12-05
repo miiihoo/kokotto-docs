@@ -132,7 +132,7 @@ graph TD
     H --> I[components/PostForm.tsx<br/>Client Component]
     I --> J[components/TextArea.tsx<br/>Client Component]
     I --> K[components/TagSelector.tsx<br/>Client Component]
-    I --> L[components/ColorSelector.tsx<br/>Client Component]
+    I --> L[components/BackgroundColorPreview.tsx<br/>Client Component]
     B --> M[components/CommunityList.tsx<br/>Server Component]
     M --> N[components/CommunityCard.tsx<br/>Client Component]
 ```
@@ -202,7 +202,7 @@ interface PostFormProps {
 - **責務**:
   - 投稿内容の入力
   - 感情タグの選択
-  - 背景色の選択
+  - 背景色の自動表示（感情タグに応じて）
   - 写真のアップロード
   - バリデーション
 
@@ -325,6 +325,8 @@ interface TimelineProps {
 - Supabase Documentation: https://supabase.com/docs
 - Clerk Documentation: https://clerk.com/docs
 - Vercel Documentation: https://vercel.com/docs
+
+
 
 
 

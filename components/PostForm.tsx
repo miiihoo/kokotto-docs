@@ -4,14 +4,25 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
-const BACKGROUND_COLORS = [
-  { value: 'pastel_sky', label: 'Sky', color: 'bg-pastel-sky' },
-  { value: 'pastel_pink', label: 'Pink', color: 'bg-pastel-pink' },
-  { value: 'pastel_lemon', label: 'Lemon', color: 'bg-pastel-lemon' },
-  { value: 'pastel_lavender', label: 'Lavender', color: 'bg-pastel-lavender' },
-  { value: 'pastel_mint', label: 'Mint', color: 'bg-pastel-mint' },
-  { value: 'gray', label: 'グレー', color: 'bg-default-gray' },
-]
+// 感情タグと背景色のマッピング
+const TAG_TO_COLOR: Record<string, string> = {
+  '#模試おつかれ': 'pastel_sky',
+  '#過去問チャレンジ': 'pastel_lemon',
+  '#緊張': 'pastel_sky',
+  '#一歩前進': 'pastel_lemon',
+  '#もやもや': 'pastel_lavender',
+  '#ほっとした': 'pastel_mint',
+  '#ありがとう': 'pastel_pink',
+}
+
+const COLOR_CLASSES: Record<string, string> = {
+  pastel_sky: 'bg-pastel-sky',
+  pastel_pink: 'bg-pastel-pink',
+  pastel_lemon: 'bg-pastel-lemon',
+  pastel_lavender: 'bg-pastel-lavender',
+  pastel_mint: 'bg-pastel-mint',
+  gray: 'bg-default-gray',
+}
 
 const RECOMMENDED_TAGS = [
   '#模試おつかれ',
@@ -23,13 +34,29 @@ const RECOMMENDED_TAGS = [
   '#ありがとう',
 ]
 
+// 選択されたタグから背景色を自動決定
+function getBackgroundColorFromTags(tags: string[]): string {
+  if (tags.length === 0) return 'gray'
+  
+  // 最初にマッチしたタグの色を返す
+  for (const tag of tags) {
+    if (TAG_TO_COLOR[tag]) {
+      return TAG_TO_COLOR[tag]
+    }
+  }
+  
+  return 'gray'
+}
+
 export default function PostForm() {
   const router = useRouter()
   const [content, setContent] = useState('')
   const [selectedTags, setSelectedTags] = useState<string[]>([])
-  const [backgroundColor, setBackgroundColor] = useState('gray')
   const [isPublic, setIsPublic] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // 背景色は選択されたタグから自動決定
+  const backgroundColor = getBackgroundColorFromTags(selectedTags)
 
   const handleTagToggle = (tag: string) => {
     setSelectedTags((prev) =>
@@ -43,6 +70,14 @@ export default function PostForm() {
 
     setIsSubmitting(true)
     // TODO: API呼び出しを実装
+    // 背景色は選択されたタグから自動決定されるため、backgroundColor変数を使用
+    const postData = {
+      content,
+      tag_ids: selectedTags,
+      background_color: backgroundColor,
+      is_public: isPublic,
+    }
+    console.log('投稿データ:', postData)
     await new Promise((resolve) => setTimeout(resolve, 1000))
     setIsSubmitting(false)
     router.push('/')
@@ -112,22 +147,18 @@ export default function PostForm() {
 
         <div>
           <label className="block text-sm font-medium text-text-gray mb-2">
-            背景色を選ぶ
+            背景色（感情タグに応じて自動表示）
           </label>
-          <div className="flex flex-wrap gap-2">
-            {BACKGROUND_COLORS.map((color) => (
-              <button
-                key={color.value}
-                type="button"
-                onClick={() => setBackgroundColor(color.value)}
-                className={`w-12 h-12 rounded-lg border-2 transition-all ${
-                  backgroundColor === color.value
-                    ? 'border-pastel-pink scale-110'
-                    : 'border-border-gray hover:border-pastel-pink/50'
-                } ${color.color}`}
-                aria-label={color.label}
-              />
-            ))}
+          <div className="flex items-center gap-3">
+            <div
+              className={`w-16 h-16 rounded-lg border-2 border-border-gray transition-all duration-300 ${COLOR_CLASSES[backgroundColor]}`}
+              aria-label="背景色プレビュー"
+            />
+            <p className="text-sm text-text-gray/70">
+              {selectedTags.length > 0
+                ? '選択したタグに応じて背景色が表示されます'
+                : 'タグを選択すると背景色が自動表示されます'}
+            </p>
           </div>
         </div>
 
@@ -179,6 +210,8 @@ export default function PostForm() {
     </div>
   )
 }
+
+
 
 
 
